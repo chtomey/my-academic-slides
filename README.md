@@ -8,36 +8,30 @@
 
 把下面这段话发给有终端权限的 Agent 即可。
 
-> 请从 https://github.com/chtomey/my-academic-slides 安装 my-academic-slides 到你当前环境的个人技能目录。先检查是否已安装，有则保留本地修改并检查更新。需要认证时请引导我登录 GitHub。完成后验证能读取 SKILL.md 和交大蓝绿风格。
+> 请从 https://github.com/chtomey/my-academic-slides 安装 my-academic-slides 到你当前环境的个人技能目录。先检查是否已安装，有则保留本地修改并检查更新。完成后验证能读取 SKILL.md 和交大蓝绿风格。
 
 ## 自己安装，选一条命令
 
-仓库为私有。请在运行 Agent 的机器上使用有权限的账号。已安装 Git 和 GitHub CLI、已登录的用户可直接复制命令。Windows PowerShell、macOS 和 Linux 通用。
+仓库已公开，无需登录 GitHub。在运行 Agent 的机器上安装 Git 后，选择下方一条命令即可。Windows PowerShell、macOS 和 Linux 通用。
 
 **Codex、Antigravity（agy）、Gemini CLI、Copilot CLI、OpenCode 共用一份**
 
 ```sh
-gh repo clone chtomey/my-academic-slides "$HOME/.agents/skills/my-academic-slides"
+git clone https://github.com/chtomey/my-academic-slides.git "$HOME/.agents/skills/my-academic-slides"
 ```
 
 **Claude Code**
 
 ```sh
-gh repo clone chtomey/my-academic-slides "$HOME/.claude/skills/my-academic-slides"
+git clone https://github.com/chtomey/my-academic-slides.git "$HOME/.claude/skills/my-academic-slides"
 ```
 
 重开 Agent 会话，试着说 **“请用 my-academic-slides 的交大蓝绿风格，把这份材料做成 15 分钟的学术汇报。”**
 
 <details>
-<summary>首次登录、下载 ZIP 或更新已有版本</summary>
+<summary>下载 ZIP 或更新已有版本</summary>
 
-首次使用 [GitHub CLI](https://cli.github.com/) 时，先运行以下命令，按提示在浏览器授权，再运行上方安装命令。
-
-```sh
-gh auth login --hostname github.com --git-protocol https --web
-```
-
-没有命令行工具时，登录 GitHub，点击 **Code → Download ZIP**。将解压后含有 `SKILL.md` 的文件夹改名为 `my-academic-slides`，放入用户主目录下的 `.agents/skills/` 或 Claude Code 的 `.claude/skills/`。
+没有 Git 时，点击 **Code → Download ZIP**。将解压后含有 `SKILL.md` 的文件夹改名为 `my-academic-slides`，放入用户主目录下的 `.agents/skills/` 或 Claude Code 的 `.claude/skills/`。
 
 已经用上面的命令安装过时，直接更新。Claude Code 用户将路径中的 `.agents` 换成 `.claude`。手动安装的副本请先备份本地改动，再合并新版本。
 
@@ -133,7 +127,6 @@ python scripts/profile.py assets/sjtu-blue/layouts.pptx
 
 最后一条命令读取随附的 3 页样稿，输出画布尺寸、常用色值、字体和字号。它只统计文件中显式声明的样式，母版继承效果仍需查看实际页面。
 
-- **仓库显示 404**　使用 `gh auth status` 检查账号，并确认该账号可读取此私有仓库。
 - **技能没有出现**　检查是否多套了一层目录，确认 Agent 运行在安装所在的机器和用户环境，再重开会话。旧版 Codex 环境也可能已有 `~/.codex/skills/my-academic-slides`，请避免重复安装。
 - **其他 Agent 不支持自动发现**　将仓库克隆到该 Agent 可读取的位置，明确要求它先读根目录的 `SKILL.md`，按相对路径读取对应资源。此方式需要 Agent 支持本地文件读取。
 - **字形或图表错位**　检查目标电脑的字体和放映软件。用目标设备预览密集表格、图标和页脚，确保没有换行或遮挡。
